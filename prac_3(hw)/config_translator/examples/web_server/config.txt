@@ -1,0 +1,5 @@
+* Конфигурация веб-сервера
+port is 8080;
+workers is 4;
+allowed_ports is {8080, 8081, 8443};
+allowed_port_count is ?(len allowed_ports);

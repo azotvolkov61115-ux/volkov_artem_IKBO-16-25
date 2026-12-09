@@ -1,0 +1,5 @@
+* Конфигурация системы обработки данных
+batch_size is 512;
+priorities is {5, 1, 3, 2, 4};
+sorted_priorities is ?(sort priorities);
+priority_count is ?(len sorted_priorities);

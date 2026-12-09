@@ -1,0 +1,4 @@
+port = 8080
+workers = 4
+allowed_ports = [8080, 8081, 8443]
+allowed_port_count = 3

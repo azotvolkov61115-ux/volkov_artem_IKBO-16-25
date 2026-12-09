@@ -1,0 +1,4 @@
+batch_size = 512
+priorities = [5, 1, 3, 2, 4]
+sorted_priorities = [1, 2, 3, 4, 5]
+priority_count = 5
