@@ -1,2 +1,7 @@
 promt.txt
-prac_3(hw)/config_translator/DEFENSE_GUIDE.md
+src/prac_1/task_1/DEFENSE_GUIDE.md
+src/prac_2/config_translator/DEFENSE_GUIDE.md
+
+__pycache__/
+*.py[cod]
+.ruff_cache/
