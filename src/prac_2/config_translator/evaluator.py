@@ -1,3 +1,6 @@
+ADDITION_ARGUMENT_COUNT = 2
+SINGLE_ARGUMENT_COUNT = 1
+
 try:
     from .common import (
         ArrayExpr,
@@ -69,7 +72,7 @@ class Evaluator:
 
     def _evaluate_addition(self, operands: tuple) -> Value:
         """Проверяет два целых операнда и выполняет сложение."""
-        if len(operands) != 2:
+        if len(operands) != ADDITION_ARGUMENT_COUNT:
             raise ConfigError("операция сложения требует ровно два аргумента")
         left = self.evaluate_value(operands[0])
         right = self.evaluate_value(operands[1])
@@ -82,7 +85,7 @@ class Evaluator:
 
     def _evaluate_len(self, operands: tuple) -> Value:
         """Проверяет один аргумент и возвращает длину массива."""
-        if len(operands) != 1:
+        if len(operands) != SINGLE_ARGUMENT_COUNT:
             raise ConfigError("len() требует ровно один аргумент")
         value = self.evaluate_value(operands[0])
         if not isinstance(value, list):
@@ -91,7 +94,7 @@ class Evaluator:
 
     def _evaluate_sort(self, operands: tuple) -> Value:
         """Проверяет числовой массив и возвращает его отсортированную копию."""
-        if len(operands) != 1:
+        if len(operands) != SINGLE_ARGUMENT_COUNT:
             raise ConfigError("sort() требует ровно один аргумент")
         value = self.evaluate_value(operands[0])
         if not isinstance(value, list):

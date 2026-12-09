@@ -96,28 +96,56 @@ class Lexer:
 
     def _number(self, line: int, column: int) -> Token:
         """Читает, проверяет и преобразует целое число в токен NUMBER."""
-        start = self.index
-        sign = ""
-        if self._peek() in "+-":
-            sign = self._advance()
+        sign = self._read_sign()
+        digits = self._read_digits()
+        self._validate_digits(digits, line, column)
 
+        text = sign + digits
+        value = int(text)
+        self._validate_integer(value, line, column)
+        self._validate_number_tail(line, column)
+        return Token("NUMBER", text, line, column)
+
+    def _read_sign(self) -> str:
+        """Возвращает знак числа или пустую строку для положительного числа."""
+        if self._peek() in "+-":
+            return self._advance()
+        return ""
+
+    def _read_digits(self) -> str:
+        """Считывает подряд все десятичные цифры числа."""
         digits = ""
         while self._peek().isdigit():
             digits += self._advance()
+        return digits
 
+    def _validate_digits(
+        self,
+        digits: str,
+        line: int,
+        column: int,
+    ) -> None:
+        """Запрещает ведущий ноль в числе из нескольких цифр."""
         if len(digits) > 1 and digits.startswith("0"):
             raise ConfigError(
                 "некорректное число: ведущий ноль недопустим", line, column
             )
 
-        text = sign + digits
-        value = int(text)
+    def _validate_integer(
+        self,
+        value: int,
+        line: int,
+        column: int,
+    ) -> None:
+        """Проверяет вхождение целого числа в допустимый диапазон."""
         if value < MIN_INT or value > MAX_INT:
             raise ConfigError("переполнение целого числа", line, column)
+
+    def _validate_number_tail(self, line: int, column: int) -> None:
+        """Проверяет, что после числа нет недопустимого идентификатора."""
         if self._peek().isalpha() or self._peek() == "_":
             raise ConfigError(
                 "некорректный идентификатор рядом с числом", line, column
             )
         if self._peek() and self._peek().isdigit():
             raise ConfigError("некорректное число", line, column)
-        return Token("NUMBER", text, line, column)
