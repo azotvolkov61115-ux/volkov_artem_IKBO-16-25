@@ -7,6 +7,7 @@ from .instructions import (
     ROTATE_LEFT,
     WRITE_MEMORY,
 )
+from .constants import ROTATE_WIDTH_BITS
 from .memory import MachineState
 
 
@@ -33,6 +34,17 @@ def execute_instruction(
         value = state.registers[instruction.b]
         state.write_memory(address, value)
     elif instruction.operation == ROTATE_LEFT:
-        raise ValueError("команда rol будет доступна на следующем этапе")
+        count_address = state.registers[instruction.c]
+        count = state.read_memory(count_address)
+        value = state.registers[instruction.b]
+        state.registers[instruction.d] = rotate_left(value, count)
     else:
         raise ValueError(f"неизвестная команда: {instruction.operation}")
+
+
+def rotate_left(value: int, count: int) -> int:
+    """Выполняет циклический сдвиг 32-битного значения влево."""
+    shift = count % ROTATE_WIDTH_BITS
+    mask = (1 << ROTATE_WIDTH_BITS) - 1
+    rotated = (value << shift) | (value >> (ROTATE_WIDTH_BITS - shift))
+    return rotated & mask
