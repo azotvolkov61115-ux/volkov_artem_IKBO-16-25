@@ -7,11 +7,8 @@ from .instructions import (
     ROTATE_LEFT,
     WRITE_MEMORY,
 )
-
-WORD_SIZE_BYTES = 5
-FIELD_B_SHIFT = 6
-FIELD_C_SHIFT = 11
-FIELD_D_SHIFT = 16
+from .constants import FIELD_B_SHIFT, FIELD_C_SHIFT, FIELD_D_SHIFT
+from .constants import WORD_SIZE_BYTES
 
 
 def encode_instruction(instruction: Instruction) -> bytes:

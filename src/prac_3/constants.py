@@ -1,0 +1,12 @@
+"""Общие размеры и маски формата УВМ."""
+
+WORD_SIZE_BYTES = 5
+REGISTER_COUNT = 32
+MINIMUM_VALUE = 0
+OPCODE_MASK = (1 << 6) - 1
+REGISTER_MASK = (1 << 5) - 1
+CONSTANT_MASK = (1 << 13) - 1
+MEMORY_ADDRESS_MASK = (1 << 27) - 1
+FIELD_B_SHIFT = 6
+FIELD_C_SHIFT = 11
+FIELD_D_SHIFT = 16

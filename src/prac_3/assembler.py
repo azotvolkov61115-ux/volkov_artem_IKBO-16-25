@@ -9,11 +9,16 @@ from .instructions import (
     ROTATE_LEFT,
     WRITE_MEMORY,
 )
+from .constants import (
+    CONSTANT_MASK,
+    MEMORY_ADDRESS_MASK,
+    MINIMUM_VALUE,
+    REGISTER_COUNT,
+)
 
-REGISTER_COUNT = 32
 REGISTER_MAX = REGISTER_COUNT - 1
-CONSTANT_MAX = (1 << 13) - 1
-MEMORY_ADDRESS_MAX = (1 << 27) - 1
+CONSTANT_MAX = CONSTANT_MASK
+MEMORY_ADDRESS_MAX = MEMORY_ADDRESS_MASK
 OPCODES = {
     LOAD_CONSTANT: 13,
     READ_MEMORY: 59,
@@ -119,5 +124,5 @@ def validate_register(register: int) -> None:
 
 def validate_value(value: int, maximum: int, name: str) -> None:
     """Проверяет неотрицательное значение заданной разрядности."""
-    if value < 0 or value > maximum:
+    if value < MINIMUM_VALUE or value > maximum:
         raise AssemblyError(f"{name} вне допустимого диапазона 0..{maximum}")
